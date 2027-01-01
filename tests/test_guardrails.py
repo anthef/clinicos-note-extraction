@@ -76,3 +76,17 @@ def test_input_is_not_mutated():
 def test_date_without_year_is_flagged():
     result, _ = apply_guardrails(extraction(), "Pause vor KM-CT am 14.05. bitte pruefen.")
     assert any(flag.evidence == "14.05." for flag in result.uncertainty_flags)
+
+
+def test_dose_that_is_only_a_substring_of_another_dose_is_nulled():
+    note = "Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen."
+    wrong = medication("HCT", "2.5mg", "uncertain", "HCT 12.5mg besprochen")
+    result, _ = apply_guardrails(extraction(medications=[wrong]), note)
+    assert result.medications[0].dose is None
+
+
+def test_dose_borrowed_from_another_medication_is_nulled():
+    note = "Ramipril 5mg eingenommen, HCT 12.5mg besprochen."
+    borrowed = medication("Ramipril", "12.5mg", "active", "Ramipril 5mg eingenommen")
+    result, _ = apply_guardrails(extraction(medications=[borrowed]), note)
+    assert result.medications[0].dose is None

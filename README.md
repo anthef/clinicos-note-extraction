@@ -40,7 +40,7 @@ Code does everything that can be verified without judgment. The LLM alone cannot
 |---|---|
 | `ground_evidence` | every item's evidence quote must occur in the note, otherwise the item is removed |
 | `ground_medication_names` | a medication name not written in the note (for example a completed "Metf...") is set to `uncertain` |
-| `ground_doses` | a dose must occur literally in the note and must not be marked with `?`, otherwise it is set to `null` |
+| `ground_doses` | a dose must occur in its own medication's evidence quote (number-aware, so "5mg" does not match "12.5mg") and must not be marked with `?`, otherwise it is set to `null` |
 | `ground_dates` | a date that is not in the note is removed from the text |
 | `drop_negated_symptoms` | a symptom negated in the note ("kein Fieber") is removed |
 | `require_status_cue` | `active`/`stopped`/`prescribed` need supporting wording in the evidence, otherwise `uncertain` |

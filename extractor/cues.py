@@ -25,6 +25,15 @@ _STATUS_CUES = {
 }
 
 
+def mentions(text: str, value: str) -> bool:
+    target = compact(value)
+    if not target:
+        return False
+    left = r"(?<![\d.])" if target[0].isdigit() else ""
+    right = r"(?!\d)" if target[-1].isdigit() else ""
+    return re.search(left + re.escape(target) + right, compact(text)) is not None
+
+
 def negated_terms(text: str) -> set[str]:
     return {normalize(match.group(1)) for match in _NEGATION.finditer(text)}
 

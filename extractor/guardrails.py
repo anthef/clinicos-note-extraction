@@ -43,8 +43,8 @@ def ground_doses(extraction: EvidencedExtraction, note: str) -> list[str]:
     for medication in extraction.medications:
         if medication.dose is None:
             continue
-        if not contains(note, medication.dose):
-            reason = "is not in the note"
+        if not cues.mentions(medication.evidence, medication.dose):
+            reason = "is not in its evidence quote"
         elif cues.numbers(medication.dose) & questioned:
             reason = "is marked with '?' in the note"
         else:
@@ -59,7 +59,7 @@ def ground_dates(extraction: EvidencedExtraction, note: str) -> list[str]:
     actions = []
     for item in items:
         for date in cues.dates(item.text):
-            if not contains(note, date):
+            if not cues.mentions(note, date):
                 item.text = item.text.replace(date, "[unverified date removed]")
                 actions.append(_intervene(extraction, f"Date '{date}' is not in the note; removed", item.evidence))
     return actions

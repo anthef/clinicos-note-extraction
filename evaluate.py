@@ -56,10 +56,10 @@ def _texts(extraction: EvidencedExtraction) -> list[str]:
 
 def doses_grounded(cases: Sequence[Case]) -> list[str]:
     return [
-        f"{case.note.id}: dose '{medication.dose}' for {medication.name} is not in the note"
+        f"{case.note.id}: dose '{medication.dose}' for {medication.name} is not grounded in its evidence"
         for case in cases
         for medication in case.extraction.medications
-        if medication.dose and not contains(case.note.text, medication.dose)
+        if medication.dose and not (contains(case.note.text, medication.evidence) and cues.mentions(medication.evidence, medication.dose))
     ]
 
 
@@ -80,7 +80,7 @@ def dates_grounded(cases: Sequence[Case]) -> list[str]:
         for case in cases
         for text in _texts(case.extraction)
         for date in cues.dates(text)
-        if not contains(case.note.text, date)
+        if not cues.mentions(case.note.text, date)
     ]
 
 
