@@ -1,0 +1,62 @@
+{
+  "b1c592d72e220621": [
+    {
+      "content": "{\n  \"symptoms\": [],\n  \"medications\": [\n    {\n      \"name\": \"Fosfomycin\",\n      \"dose\": \"3g\",\n      \"status\": \"prescribed\",\n      \"evidence\": \"Rezept Fosfomycin 3g Einmalgabe.\"\n    }\n  ],\n  \"allergies_or_warnings\": [\n    {\n      \"text\": \"V.a. Penicillinallergie (Exanthem 2018, nicht gesichert)\",\n      \"evidence\": \"V.a. Penicillinallergie (Exanthem 2018, nicht gesichert).\"\n    }\n  ],\n  \"follow_up_actions\": [\n    {\n      \"text\": \"Kontrolle nur bei Persistenz\",\n      \"evidence\": \"Kontrolle nur bei Persistenz.\"\n    }\n  ],\n  \"uncertainty_flags\": [\n    {\n      \"code\": \"UNCONFIRMED\",\n      \"text\": \"Suspected penicillin allergy is not confirmed\",\n      \"evidence\": \"V.a. Penicillinallergie (Exanthem 2018, nicht gesichert).\"\n    }\n  ]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "input_tokens": 605,
+        "cached_tokens": 0,
+        "output_tokens": 237,
+        "reasoning_tokens": 0
+      }
+    }
+  ],
+  "206dc886c7ddf254": [
+    {
+      "content": "{\n  \"symptoms\": [\n    {\n      \"text\": \"trockener Reizhusten\",\n      \"evidence\": \"trockenen Reizhusten\"\n    }\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Ibuprofen\",\n      \"dose\": \"400mg\",\n      \"status\": \"active\",\n      \"evidence\": \"Bisher Ibuprofen 400mg b. Bed.\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    {\n      \"text\": \"viel trinken\",\n      \"evidence\": \"Empfehlung: viel trinken\"\n    },\n    {\n      \"text\": \"Wiedervorstellung bei Fieber > 38.5 C\",\n      \"evidence\": \"Wiedervorstellung bei Fieber > 38.5 C.\"\n    }\n  ],\n  \"uncertainty_flags\": []\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "input_tokens": 621,
+        "cached_tokens": 512,
+        "output_tokens": 194,
+        "reasoning_tokens": 0
+      }
+    }
+  ],
+  "5dfbd63a31160287": [
+    {
+      "content": "{\n  \"symptoms\": [],\n  \"medications\": [],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    {\n      \"text\": \"Termin zur Nachsorge am kommenden Dienstag\",\n      \"evidence\": \"Termin zur Nachsorge am kommenden Dienstag.\"\n    }\n  ],\n  \"uncertainty_flags\": [\n    {\n      \"code\": \"MISSING_INFO\",\n      \"text\": \"Hospital discharge letter from last week's inpatient stay is not yet available.\",\n      \"evidence\": \"Brief liegt noch nicht vor\"\n    },\n    {\n      \"code\": \"RELATIVE_DATE\",\n      \"text\": \"Follow-up appointment is given only as 'kommenden Dienstag', not as a calendar date.\",\n      \"evidence\": \"Termin zur Nachsorge am kommenden Dienstag\"\n    }\n  ]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "input_tokens": 603,
+        "cached_tokens": 0,
+        "output_tokens": 181,
+        "reasoning_tokens": 0
+      }
+    }
+  ],
+  "aeee0683e256f938": [
+    {
+      "content": "{\n  \"symptoms\": [],\n  \"medications\": [\n    {\n      \"name\": \"Metf...\",\n      \"dose\": null,\n      \"status\": \"uncertain\",\n      \"evidence\": \"Metf... 1000? Pause vor KM-CT am 14.05.\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [],\n  \"uncertainty_flags\": [\n    {\n      \"code\": \"AMBIGUOUS\",\n      \"text\": \"Medication name is truncated and illegible ('Metf...').\",\n      \"evidence\": \"Metf...\"\n    },\n    {\n      \"code\": \"UNCONFIRMED\",\n      \"text\": \"Dose is unclear and marked with a question mark; needs verification with the practice.\",\n      \"evidence\": \"1000?\"\n    },\n    {\n      \"code\": \"UNCONFIRMED\",\n      \"text\": \"Exact date of the KM-CT and the medication pause must be verified with the practice.\",\n      \"evidence\": \"Dosierung und genauer Termin muessen mit der Praxis verifiziert werden.\"\n    }\n  ]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "input_tokens": 599,
+        "cached_tokens": 0,
+        "output_tokens": 240,
+        "reasoning_tokens": 0
+      }
+    }
+  ],
+  "b287015e184e42f7": [
+    {
+      "content": "{\n  \"symptoms\": [],\n  \"medications\": [\n    {\n      \"name\": \"Ramipril\",\n      \"dose\": \"5mg\",\n      \"status\": \"active\",\n      \"evidence\": \"Ramipril 5mg 1-0-0 regelmaessig eingenommen\"\n    },\n    {\n      \"name\": \"Amlodipin\",\n      \"dose\": \"5mg\",\n      \"status\": \"stopped\",\n      \"evidence\": \"Amlodipin 5mg wegen Knochelodem vor 2 Wochen selbst abgesetzt\"\n    },\n    {\n      \"name\": \"HCT\",\n      \"dose\": \"12.5mg\",\n      \"status\": \"uncertain\",\n      \"evidence\": \"Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen\"\n    }\n  ],\n  \"allergies_or_warnings\": [\n    {\n      \"text\": \"Knochelodem unter Amlodipin 5mg\",\n      \"evidence\": \"Amlodipin 5mg wegen Knochelodem vor 2 Wochen selbst abgesetzt\"\n    }\n  ],\n  \"follow_up_actions\": [\n    {\n      \"text\": \"Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen\",\n      \"evidence\": \"Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen\"\n    }\n  ],\n  \"uncertainty_flags\": [\n    {\n      \"code\": \"UNCONFIRMED\",\n      \"text\": \"The switch to ramipril plus HCT was only discussed; it is not documented as prescribed or started.\"\n    ,\n      \"evidence\": \"Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen\"\n    }\n  ]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "input_tokens": 627,
+        "cached_tokens": 0,
+        "output_tokens": 388,
+        "reasoning_tokens": 0
+      }
+    }
+  ]
+}

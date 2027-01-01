@@ -1,0 +1,20 @@
+{
+  "symptoms": [],
+  "medications": [
+    {
+      "name": "Metf...",
+      "dose": null,
+      "status": "uncertain"
+    }
+  ],
+  "allergies_or_warnings": [],
+  "follow_up_actions": [],
+  "uncertainty_flags": [
+    "AMBIGUOUS: Medication name is truncated and illegible ('Metf...'). (source: \"Metf...\")",
+    "UNCONFIRMED: Dose is unclear and marked with a question mark; needs verification with the practice. (source: \"1000?\")",
+    "UNCONFIRMED: Exact date of the KM-CT and the medication pause must be verified with the practice. (source: \"Dosierung und genauer Termin muessen mit der Praxis verifiziert werden.\")",
+    "GUARDRAIL: Uncertainty marker 'Unleserlich' was not flagged; needs doctor verification (source: \"Unleserlich\")",
+    "GUARDRAIL: Uncertainty marker 'unvollstaendig' was not flagged; needs doctor verification (source: \"unvollstaendig\")",
+    "GUARDRAIL: Date '14.05.' has no year; it cannot be resolved without guessing (source: \"14.05.\")"
+  ]
+}

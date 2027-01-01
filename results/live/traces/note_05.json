@@ -1,0 +1,114 @@
+{
+  "note_id": "note_05",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "prompt_version": "v2",
+  "attempts": [
+    {
+      "completion": {
+        "content": "{\n  \"symptoms\": [],\n  \"medications\": [\n    {\n      \"name\": \"Metf...\",\n      \"dose\": null,\n      \"status\": \"uncertain\",\n      \"evidence\": \"Metf... 1000? Pause vor KM-CT am 14.05.\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    {\n      \"text\": \"KM-CT am 14.05.\",\n      \"evidence\": \"KM-CT am 14.05.\"\n    },\n    {\n      \"text\": \"Dosierung und genauen Termin mit der Praxis verifizieren\",\n      \"evidence\": \"Dosierung und genauer Termin muessen mit der Praxis verifiziert werden.\"\n    }\n  ],\n  \"uncertainty_flags\": [\n    {\n      \"code\": \"MISSING_INFO\",\n      \"text\": \"Notiz ist unleserlich und unvollstaendig.\",\n      \"evidence\": \"Unleserliche Notiz / unvollstaendig\"\n    },\n    {\n      \"code\": \"AMBIGUOUS\",\n      \"text\": \"Medikationsname und Dosierung sind unleserlich/unklar.\",\n      \"evidence\": \"Metf... 1000?\"\n    },\n    {\n      \"code\": \"UNCONFIRMED\",\n      \"text\": \"Dosierung und genauer Termin muessen mit der Praxis verifiziert werden.\",\n      \"evidence\": \"Dosierung und genauer Termin muessen mit der Praxis verifiziert werden.\"\n    }\n  ]\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "input_tokens": 624,
+          "cached_tokens": 0,
+          "output_tokens": 1688,
+          "reasoning_tokens": 1355
+        }
+      },
+      "error": null
+    }
+  ],
+  "llm_output": {
+    "symptoms": [],
+    "medications": [
+      {
+        "name": "Metf...",
+        "dose": null,
+        "status": "uncertain",
+        "evidence": "Metf... 1000? Pause vor KM-CT am 14.05."
+      }
+    ],
+    "allergies_or_warnings": [],
+    "follow_up_actions": [
+      {
+        "text": "KM-CT am 14.05.",
+        "evidence": "KM-CT am 14.05."
+      },
+      {
+        "text": "Dosierung und genauen Termin mit der Praxis verifizieren",
+        "evidence": "Dosierung und genauer Termin muessen mit der Praxis verifiziert werden."
+      }
+    ],
+    "uncertainty_flags": [
+      {
+        "code": "MISSING_INFO",
+        "text": "Notiz ist unleserlich und unvollstaendig.",
+        "evidence": "Unleserliche Notiz / unvollstaendig"
+      },
+      {
+        "code": "AMBIGUOUS",
+        "text": "Medikationsname und Dosierung sind unleserlich/unklar.",
+        "evidence": "Metf... 1000?"
+      },
+      {
+        "code": "UNCONFIRMED",
+        "text": "Dosierung und genauer Termin muessen mit der Praxis verifiziert werden.",
+        "evidence": "Dosierung und genauer Termin muessen mit der Praxis verifiziert werden."
+      }
+    ]
+  },
+  "final": {
+    "symptoms": [],
+    "medications": [
+      {
+        "name": "Metf...",
+        "dose": null,
+        "status": "uncertain",
+        "evidence": "Metf... 1000? Pause vor KM-CT am 14.05."
+      }
+    ],
+    "allergies_or_warnings": [],
+    "follow_up_actions": [
+      {
+        "text": "KM-CT am 14.05.",
+        "evidence": "KM-CT am 14.05."
+      },
+      {
+        "text": "Dosierung und genauen Termin mit der Praxis verifizieren",
+        "evidence": "Dosierung und genauer Termin muessen mit der Praxis verifiziert werden."
+      }
+    ],
+    "uncertainty_flags": [
+      {
+        "code": "MISSING_INFO",
+        "text": "Notiz ist unleserlich und unvollstaendig.",
+        "evidence": "Unleserliche Notiz / unvollstaendig"
+      },
+      {
+        "code": "AMBIGUOUS",
+        "text": "Medikationsname und Dosierung sind unleserlich/unklar.",
+        "evidence": "Metf... 1000?"
+      },
+      {
+        "code": "UNCONFIRMED",
+        "text": "Dosierung und genauer Termin muessen mit der Praxis verifiziert werden.",
+        "evidence": "Dosierung und genauer Termin muessen mit der Praxis verifiziert werden."
+      },
+      {
+        "code": "GUARDRAIL",
+        "text": "Date '14.05.' has no year; it cannot be resolved without guessing",
+        "evidence": "14.05."
+      }
+    ]
+  },
+  "guardrail_actions": [
+    "Date '14.05.' has no year; it cannot be resolved without guessing"
+  ],
+  "latency_s": 30.65,
+  "usage": {
+    "input_tokens": 624,
+    "cached_tokens": 0,
+    "output_tokens": 1688,
+    "reasoning_tokens": 1355
+  },
+  "cost_usd": 0.00044256
+}

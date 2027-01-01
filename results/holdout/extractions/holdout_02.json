@@ -1,0 +1,30 @@
+{
+  "symptoms": [
+    "Bradykardie"
+  ],
+  "medications": [
+    {
+      "name": "Metoprolol",
+      "dose": "47,5mg",
+      "status": "stopped"
+    },
+    {
+      "name": "Bisoprolol",
+      "dose": null,
+      "status": "prescribed"
+    },
+    {
+      "name": "Statin-Therapie",
+      "dose": null,
+      "status": "uncertain"
+    }
+  ],
+  "allergies_or_warnings": [],
+  "follow_up_actions": [
+    "Statin-Therapie: Pat. moechte noch ueberlegen"
+  ],
+  "uncertainty_flags": [
+    "AMBIGUOUS: Bisoprolol dose is uncertain according to the patient and is marked with a question mark. (source: \"Bisoprolol 2,5mg? neu angesetzt, Dosis laut Pat. unsicher\")",
+    "UNCONFIRMED: Statin therapy was only discussed; the patient wants to consider it, so the decision is pending. (source: \"Statin-Therapie besprochen, Pat. moechte noch ueberlegen\")"
+  ]
+}

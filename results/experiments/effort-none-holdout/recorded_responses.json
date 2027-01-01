@@ -1,0 +1,50 @@
+{
+  "2c7e403c5587ed2c": [
+    {
+      "content": "{\n  \"symptoms\": [],\n  \"medications\": [],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [],\n  \"uncertainty_flags\": [\n    {\n      \"code\": \"MISSING_INFO\",\n      \"text\": \"Note only states that the patient did not attend; no reason, no further information.\"\n   , \"evidence\": \"Pat. nicht erschienen.\"}\n  ]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "input_tokens": 555,
+        "cached_tokens": 0,
+        "output_tokens": 89,
+        "reasoning_tokens": 0
+      }
+    }
+  ],
+  "958ec84c3670897d": [
+    {
+      "content": "{\n  \"symptoms\": [\n    {\n      \"text\": \"Kopfschmerzen\",\n      \"evidence\": \"Pat. berichtet Kopfschmerzen seit 2 Tagen\"\n    }\n  ],\n  \"medications\": [],\n  \"allergies_or_warnings\": [\n    {\n      \"text\": \"Bekannte Allergie gegen Sulfonamide\",\n      \"evidence\": \"Bekannte Allergie gegen Sulfonamide\"\n    },\n    {\n      \"text\": \"Magenulkus in der Vorgeschichte (Ibuprofen meiden)\",\n      \"evidence\": \"Ibuprofen meiden wegen Magenulkus in der Vorgeschichte\"\n    }\n  ],\n  \"follow_up_actions\": [\n    {\n      \"text\": \"Ibuprofen meiden wegen Magenulkus in der Vorgeschichte\",\n      \"evidence\": \"Empfehlung: Ibuprofen meiden wegen Magenulkus in der Vorgeschichte\"\n    }\n  ],\n  \"uncertainty_flags\": []\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "input_tokens": 626,
+        "cached_tokens": 512,
+        "output_tokens": 213,
+        "reasoning_tokens": 0
+      }
+    }
+  ],
+  "7bd314e44aba8369": [
+    {
+      "content": "{\n  \"symptoms\": [\n    {\n      \"text\": \"Halsschmerzen\",\n      \"evidence\": \"Halsschmerzen\"\n    },\n    {\n      \"text\": \"Schluckbeschwerden\",\n      \"evidence\": \"Schluckbeschwerden\"\n    }\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Amoxicillin\",\n      \"dose\": \"1000mg\",\n      \"status\": \"prescribed\",\n      \"evidence\": \"Rezept Amoxicillin 1000mg 1-0-1 fuer 7 Tage\"\n    },\n    {\n      \"name\": \"Paracetamol\",\n      \"dose\": \"500mg\",\n      \"status\": \"active\",\n      \"evidence\": \"Paracetamol 500mg b. Bed. weiter\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    {\n      \"text\": \"Kontrolle in 1 Woche falls keine Besserung\",\n      \"evidence\": \"Kontrolle in 1 Woche falls keine Besserung\"\n    }\n  ],\n  \"uncertainty_flags\": [\n    {\n      \"code\": \"RELATIVE_DATE\",\n      \"text\": \"Follow-up appointment is given only relatively: 'Kontrolle in 1 Woche'.\"\n   ,\n    \"evidence\": \"Kontrolle in 1 Woche falls keine Besserung\"\n    }\n  ]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "input_tokens": 621,
+        "cached_tokens": 0,
+        "output_tokens": 300,
+        "reasoning_tokens": 0
+      }
+    }
+  ],
+  "5b21034a2d8dce25": [
+    {
+      "content": "{\n  \"symptoms\": [],\n  \"medications\": [\n    {\n      \"name\": \"Metoprolol\",\n      \"dose\": \"47,5mg\",\n      \"status\": \"stopped\",\n      \"evidence\": \"Metoprolol 47,5mg wegen Bradykardie abgesetzt.\"\n    },\n    {\n      \"name\": \"Bisoprolol\",\n      \"dose\": null,\n      \"status\": \"prescribed\",\n      \"evidence\": \"Bisoprolol 2,5mg? neu angesetzt, Dosis laut Pat. unsicher.\"\n    },\n    {\n      \"name\": \"Statin\",\n      \"dose\": null,\n      \"status\": \"uncertain\",\n      \"evidence\": \"Statin-Therapie besprochen, Pat. moechte noch ueberlegen.\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    {\n      \"text\": \"Patient moechte Statin-Therapie noch ueberlegen.\",\n      \"evidence\": \"Statin-Therapie besprochen, Pat. moechte noch ueberlegen.\"\n    }\n  ],\n  \"uncertainty_flags\": [\n    {\n      \"code\": \"AMBIGUOUS\",\n      \"text\": \"Bisoprolol dose marked with question mark and described as uncertain by the patient; needs verification.\",\n      \"evidence\": \"Bisoprolol 2,5mg? neu angesetzt, Dosis laut Pat. unsicher.\"\n    },\n    {\n      \"code\": \"UNCONFIRMED\",\n      \"text\": \"Statin therapy only discussed; patient wants to consider it.\",\n      \"evidence\": \"Statin-Therapie besprochen, Pat. moechte noch ueberlegen.\"\n    }\n  ]\n}",
+      "finish_reason": "stop",
+      "usage": {
+        "input_tokens": 608,
+        "cached_tokens": 512,
+        "output_tokens": 380,
+        "reasoning_tokens": 0
+      }
+    }
+  ]
+}

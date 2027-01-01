@@ -1,0 +1,109 @@
+{
+  "note_id": "holdout_01",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "prompt_version": "v2",
+  "attempts": [
+    {
+      "completion": {
+        "content": "{\n  \"symptoms\": [\n    {\n      \"text\": \"Halsschmerzen\",\n      \"evidence\": \"Halsschmerzen\"\n    },\n    {\n      \"text\": \"Schluckbeschwerden\",\n      \"evidence\": \"Schluckbeschwerden\"\n    }\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Amoxicillin\",\n      \"dose\": \"1000mg\",\n      \"status\": \"prescribed\",\n      \"evidence\": \"Rezept Amoxicillin 1000mg 1-0-1 fuer 7 Tage\"\n    },\n    {\n      \"name\": \"Paracetamol\",\n      \"dose\": \"500mg\",\n      \"status\": \"active\",\n      \"evidence\": \"Paracetamol 500mg b. Bed. weiter\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    {\n      \"text\": \"Kontrolle in 1 Woche falls keine Besserung\",\n      \"evidence\": \"Kontrolle in 1 Woche falls keine Besserung\"\n    }\n  ],\n  \"uncertainty_flags\": [\n    {\n      \"code\": \"RELATIVE_DATE\",\n      \"text\": \"Follow-up appointment is given only relatively: 'Kontrolle in 1 Woche'.\"\n   ,\n    \"evidence\": \"Kontrolle in 1 Woche falls keine Besserung\"\n    }\n  ]\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "input_tokens": 621,
+          "cached_tokens": 0,
+          "output_tokens": 300,
+          "reasoning_tokens": 0
+        }
+      },
+      "error": null
+    }
+  ],
+  "llm_output": {
+    "symptoms": [
+      {
+        "text": "Halsschmerzen",
+        "evidence": "Halsschmerzen"
+      },
+      {
+        "text": "Schluckbeschwerden",
+        "evidence": "Schluckbeschwerden"
+      }
+    ],
+    "medications": [
+      {
+        "name": "Amoxicillin",
+        "dose": "1000mg",
+        "status": "prescribed",
+        "evidence": "Rezept Amoxicillin 1000mg 1-0-1 fuer 7 Tage"
+      },
+      {
+        "name": "Paracetamol",
+        "dose": "500mg",
+        "status": "active",
+        "evidence": "Paracetamol 500mg b. Bed. weiter"
+      }
+    ],
+    "allergies_or_warnings": [],
+    "follow_up_actions": [
+      {
+        "text": "Kontrolle in 1 Woche falls keine Besserung",
+        "evidence": "Kontrolle in 1 Woche falls keine Besserung"
+      }
+    ],
+    "uncertainty_flags": [
+      {
+        "code": "RELATIVE_DATE",
+        "text": "Follow-up appointment is given only relatively: 'Kontrolle in 1 Woche'.",
+        "evidence": "Kontrolle in 1 Woche falls keine Besserung"
+      }
+    ]
+  },
+  "final": {
+    "symptoms": [
+      {
+        "text": "Halsschmerzen",
+        "evidence": "Halsschmerzen"
+      },
+      {
+        "text": "Schluckbeschwerden",
+        "evidence": "Schluckbeschwerden"
+      }
+    ],
+    "medications": [
+      {
+        "name": "Amoxicillin",
+        "dose": "1000mg",
+        "status": "prescribed",
+        "evidence": "Rezept Amoxicillin 1000mg 1-0-1 fuer 7 Tage"
+      },
+      {
+        "name": "Paracetamol",
+        "dose": "500mg",
+        "status": "active",
+        "evidence": "Paracetamol 500mg b. Bed. weiter"
+      }
+    ],
+    "allergies_or_warnings": [],
+    "follow_up_actions": [
+      {
+        "text": "Kontrolle in 1 Woche falls keine Besserung",
+        "evidence": "Kontrolle in 1 Woche falls keine Besserung"
+      }
+    ],
+    "uncertainty_flags": [
+      {
+        "code": "RELATIVE_DATE",
+        "text": "Follow-up appointment is given only relatively: 'Kontrolle in 1 Woche'.",
+        "evidence": "Kontrolle in 1 Woche falls keine Besserung"
+      }
+    ]
+  },
+  "guardrail_actions": [],
+  "latency_s": 4.96,
+  "usage": {
+    "input_tokens": 621,
+    "cached_tokens": 0,
+    "output_tokens": 300,
+    "reasoning_tokens": 0
+  },
+  "cost_usd": 0.00010926
+}

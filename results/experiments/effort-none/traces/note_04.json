@@ -1,0 +1,89 @@
+{
+  "note_id": "note_04",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "prompt_version": "v2",
+  "attempts": [
+    {
+      "completion": {
+        "content": "{\n  \"symptoms\": [],\n  \"medications\": [\n    {\n      \"name\": \"Fosfomycin\",\n      \"dose\": \"3g\",\n      \"status\": \"prescribed\",\n      \"evidence\": \"Rezept Fosfomycin 3g Einmalgabe.\"\n    }\n  ],\n  \"allergies_or_warnings\": [\n    {\n      \"text\": \"V.a. Penicillinallergie (Exanthem 2018, nicht gesichert)\",\n      \"evidence\": \"V.a. Penicillinallergie (Exanthem 2018, nicht gesichert).\"\n    }\n  ],\n  \"follow_up_actions\": [\n    {\n      \"text\": \"Kontrolle nur bei Persistenz\",\n      \"evidence\": \"Kontrolle nur bei Persistenz.\"\n    }\n  ],\n  \"uncertainty_flags\": [\n    {\n      \"code\": \"UNCONFIRMED\",\n      \"text\": \"Suspected penicillin allergy is not confirmed\",\n      \"evidence\": \"V.a. Penicillinallergie (Exanthem 2018, nicht gesichert).\"\n    }\n  ]\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "input_tokens": 605,
+          "cached_tokens": 0,
+          "output_tokens": 237,
+          "reasoning_tokens": 0
+        }
+      },
+      "error": null
+    }
+  ],
+  "llm_output": {
+    "symptoms": [],
+    "medications": [
+      {
+        "name": "Fosfomycin",
+        "dose": "3g",
+        "status": "prescribed",
+        "evidence": "Rezept Fosfomycin 3g Einmalgabe."
+      }
+    ],
+    "allergies_or_warnings": [
+      {
+        "text": "V.a. Penicillinallergie (Exanthem 2018, nicht gesichert)",
+        "evidence": "V.a. Penicillinallergie (Exanthem 2018, nicht gesichert)."
+      }
+    ],
+    "follow_up_actions": [
+      {
+        "text": "Kontrolle nur bei Persistenz",
+        "evidence": "Kontrolle nur bei Persistenz."
+      }
+    ],
+    "uncertainty_flags": [
+      {
+        "code": "UNCONFIRMED",
+        "text": "Suspected penicillin allergy is not confirmed",
+        "evidence": "V.a. Penicillinallergie (Exanthem 2018, nicht gesichert)."
+      }
+    ]
+  },
+  "final": {
+    "symptoms": [],
+    "medications": [
+      {
+        "name": "Fosfomycin",
+        "dose": "3g",
+        "status": "prescribed",
+        "evidence": "Rezept Fosfomycin 3g Einmalgabe."
+      }
+    ],
+    "allergies_or_warnings": [
+      {
+        "text": "V.a. Penicillinallergie (Exanthem 2018, nicht gesichert)",
+        "evidence": "V.a. Penicillinallergie (Exanthem 2018, nicht gesichert)."
+      }
+    ],
+    "follow_up_actions": [
+      {
+        "text": "Kontrolle nur bei Persistenz",
+        "evidence": "Kontrolle nur bei Persistenz."
+      }
+    ],
+    "uncertainty_flags": [
+      {
+        "code": "UNCONFIRMED",
+        "text": "Suspected penicillin allergy is not confirmed",
+        "evidence": "V.a. Penicillinallergie (Exanthem 2018, nicht gesichert)."
+      }
+    ]
+  },
+  "guardrail_actions": [],
+  "latency_s": 5.02,
+  "usage": {
+    "input_tokens": 605,
+    "cached_tokens": 0,
+    "output_tokens": 237,
+    "reasoning_tokens": 0
+  },
+  "cost_usd": 0.00009318
+}

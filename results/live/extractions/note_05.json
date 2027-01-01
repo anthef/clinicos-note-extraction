@@ -1,0 +1,21 @@
+{
+  "symptoms": [],
+  "medications": [
+    {
+      "name": "Metf...",
+      "dose": null,
+      "status": "uncertain"
+    }
+  ],
+  "allergies_or_warnings": [],
+  "follow_up_actions": [
+    "KM-CT am 14.05.",
+    "Dosierung und genauen Termin mit der Praxis verifizieren"
+  ],
+  "uncertainty_flags": [
+    "MISSING_INFO: Notiz ist unleserlich und unvollstaendig. (source: \"Unleserliche Notiz / unvollstaendig\")",
+    "AMBIGUOUS: Medikationsname und Dosierung sind unleserlich/unklar. (source: \"Metf... 1000?\")",
+    "UNCONFIRMED: Dosierung und genauer Termin muessen mit der Praxis verifiziert werden. (source: \"Dosierung und genauer Termin muessen mit der Praxis verifiziert werden.\")",
+    "GUARDRAIL: Date '14.05.' has no year; it cannot be resolved without guessing (source: \"14.05.\")"
+  ]
+}

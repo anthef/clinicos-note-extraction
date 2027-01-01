@@ -1,0 +1,123 @@
+{
+  "note_id": "holdout_02",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "prompt_version": "v2",
+  "attempts": [
+    {
+      "completion": {
+        "content": "{\n  \"symptoms\": [\n    {\n      \"text\": \"Bradykardie\",\n      \"evidence\": \"wegen Bradykardie\"\n    }\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Metoprolol\",\n      \"dose\": \"47,5mg\",\n      \"status\": \"stopped\",\n      \"evidence\": \"Metoprolol 47,5mg wegen Bradykardie abgesetzt\"\n    },\n    {\n      \"name\": \"Bisoprolol\",\n      \"dose\": null,\n      \"status\": \"prescribed\",\n      \"evidence\": \"Bisoprolol 2,5mg? neu angesetzt, Dosis laut Pat. unsicher\"\n    },\n    {\n      \"name\": \"Statin-Therapie\",\n      \"dose\": null,\n      \"status\": \"uncertain\",\n      \"evidence\": \"Statin-Therapie besprochen, Pat. moechte noch ueberlegen\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    {\n      \"text\": \"Statin-Therapie: Pat. moechte noch ueberlegen\",\n      \"evidence\": \"Statin-Therapie besprochen, Pat. moechte noch ueberlegen\"\n    }\n  ],\n  \"uncertainty_flags\": [\n    {\n      \"code\": \"AMBIGUOUS\",\n      \"text\": \"Bisoprolol dose is uncertain according to the patient and is marked with a question mark.\",\n      \"evidence\": \"Bisoprolol 2,5mg? neu angesetzt, Dosis laut Pat. unsicher\"\n    },\n    {\n      \"code\": \"UNCONFIRMED\",\n      \"text\": \"Statin therapy was only discussed; the patient wants to consider it, so the decision is pending.\",\n      \"evidence\": \"Statin-Therapie besprochen, Pat. moechte noch ueberlegen\"\n    }\n  ]\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "input_tokens": 633,
+          "cached_tokens": 0,
+          "output_tokens": 2439,
+          "reasoning_tokens": 2020
+        }
+      },
+      "error": null
+    }
+  ],
+  "llm_output": {
+    "symptoms": [
+      {
+        "text": "Bradykardie",
+        "evidence": "wegen Bradykardie"
+      }
+    ],
+    "medications": [
+      {
+        "name": "Metoprolol",
+        "dose": "47,5mg",
+        "status": "stopped",
+        "evidence": "Metoprolol 47,5mg wegen Bradykardie abgesetzt"
+      },
+      {
+        "name": "Bisoprolol",
+        "dose": null,
+        "status": "prescribed",
+        "evidence": "Bisoprolol 2,5mg? neu angesetzt, Dosis laut Pat. unsicher"
+      },
+      {
+        "name": "Statin-Therapie",
+        "dose": null,
+        "status": "uncertain",
+        "evidence": "Statin-Therapie besprochen, Pat. moechte noch ueberlegen"
+      }
+    ],
+    "allergies_or_warnings": [],
+    "follow_up_actions": [
+      {
+        "text": "Statin-Therapie: Pat. moechte noch ueberlegen",
+        "evidence": "Statin-Therapie besprochen, Pat. moechte noch ueberlegen"
+      }
+    ],
+    "uncertainty_flags": [
+      {
+        "code": "AMBIGUOUS",
+        "text": "Bisoprolol dose is uncertain according to the patient and is marked with a question mark.",
+        "evidence": "Bisoprolol 2,5mg? neu angesetzt, Dosis laut Pat. unsicher"
+      },
+      {
+        "code": "UNCONFIRMED",
+        "text": "Statin therapy was only discussed; the patient wants to consider it, so the decision is pending.",
+        "evidence": "Statin-Therapie besprochen, Pat. moechte noch ueberlegen"
+      }
+    ]
+  },
+  "final": {
+    "symptoms": [
+      {
+        "text": "Bradykardie",
+        "evidence": "wegen Bradykardie"
+      }
+    ],
+    "medications": [
+      {
+        "name": "Metoprolol",
+        "dose": "47,5mg",
+        "status": "stopped",
+        "evidence": "Metoprolol 47,5mg wegen Bradykardie abgesetzt"
+      },
+      {
+        "name": "Bisoprolol",
+        "dose": null,
+        "status": "prescribed",
+        "evidence": "Bisoprolol 2,5mg? neu angesetzt, Dosis laut Pat. unsicher"
+      },
+      {
+        "name": "Statin-Therapie",
+        "dose": null,
+        "status": "uncertain",
+        "evidence": "Statin-Therapie besprochen, Pat. moechte noch ueberlegen"
+      }
+    ],
+    "allergies_or_warnings": [],
+    "follow_up_actions": [
+      {
+        "text": "Statin-Therapie: Pat. moechte noch ueberlegen",
+        "evidence": "Statin-Therapie besprochen, Pat. moechte noch ueberlegen"
+      }
+    ],
+    "uncertainty_flags": [
+      {
+        "code": "AMBIGUOUS",
+        "text": "Bisoprolol dose is uncertain according to the patient and is marked with a question mark.",
+        "evidence": "Bisoprolol 2,5mg? neu angesetzt, Dosis laut Pat. unsicher"
+      },
+      {
+        "code": "UNCONFIRMED",
+        "text": "Statin therapy was only discussed; the patient wants to consider it, so the decision is pending.",
+        "evidence": "Statin-Therapie besprochen, Pat. moechte noch ueberlegen"
+      }
+    ]
+  },
+  "guardrail_actions": [],
+  "latency_s": 39.7,
+  "usage": {
+    "input_tokens": 633,
+    "cached_tokens": 0,
+    "output_tokens": 2439,
+    "reasoning_tokens": 2020
+  },
+  "cost_usd": 0.00062334
+}

@@ -1,0 +1,20 @@
+{
+  "symptoms": [],
+  "medications": [
+    {
+      "name": "Fosfomycin",
+      "dose": "3g",
+      "status": "prescribed"
+    }
+  ],
+  "allergies_or_warnings": [
+    "Penicillinallergie (Exanthem 2018, nicht gesichert)"
+  ],
+  "follow_up_actions": [
+    "Kontrolle nur bei Persistenz"
+  ],
+  "uncertainty_flags": [
+    "UNCONFIRMED: Penicillinallergie nicht gesichert (source: \"nicht gesichert\")",
+    "GUARDRAIL: Uncertainty marker 'V.a.' was not flagged; needs doctor verification (source: \"V.a.\")"
+  ]
+}

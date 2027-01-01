@@ -1,0 +1,113 @@
+{
+  "note_id": "note_02",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "prompt_version": "v2",
+  "attempts": [
+    {
+      "completion": {
+        "content": "{\n  \"symptoms\": [],\n  \"medications\": [\n    {\n      \"name\": \"Ramipril\",\n      \"dose\": \"5mg\",\n      \"status\": \"active\",\n      \"evidence\": \"Ramipril 5mg 1-0-0 regelmaessig eingenommen\"\n    },\n    {\n      \"name\": \"Amlodipin\",\n      \"dose\": \"5mg\",\n      \"status\": \"stopped\",\n      \"evidence\": \"Amlodipin 5mg wegen Knochelodem vor 2 Wochen selbst abgesetzt\"\n    },\n    {\n      \"name\": \"HCT\",\n      \"dose\": \"12.5mg\",\n      \"status\": \"uncertain\",\n      \"evidence\": \"Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen\"\n    }\n  ],\n  \"allergies_or_warnings\": [\n    {\n      \"text\": \"Knochelodem bei Amlodipin\",\n      \"evidence\": \"Amlodipin 5mg wegen Knochelodem vor 2 Wochen selbst abgesetzt\"\n    }\n  ],\n  \"follow_up_actions\": [\n    {\n      \"text\": \"Umstellung auf Ramipril 5mg + HCT 12.5mg\",\n      \"evidence\": \"Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen\"\n    }\n  ],\n  \"uncertainty_flags\": [\n    {\n      \"code\": \"UNCONFIRMED\",\n      \"text\": \"Switch to Ramipril + HCT was only discussed and not documented as prescribed.\",\n      \"evidence\": \"Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen\"\n    }\n  ]\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "input_tokens": 652,
+          "cached_tokens": 0,
+          "output_tokens": 3363,
+          "reasoning_tokens": 2986
+        }
+      },
+      "error": null
+    }
+  ],
+  "llm_output": {
+    "symptoms": [],
+    "medications": [
+      {
+        "name": "Ramipril",
+        "dose": "5mg",
+        "status": "active",
+        "evidence": "Ramipril 5mg 1-0-0 regelmaessig eingenommen"
+      },
+      {
+        "name": "Amlodipin",
+        "dose": "5mg",
+        "status": "stopped",
+        "evidence": "Amlodipin 5mg wegen Knochelodem vor 2 Wochen selbst abgesetzt"
+      },
+      {
+        "name": "HCT",
+        "dose": "12.5mg",
+        "status": "uncertain",
+        "evidence": "Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen"
+      }
+    ],
+    "allergies_or_warnings": [
+      {
+        "text": "Knochelodem bei Amlodipin",
+        "evidence": "Amlodipin 5mg wegen Knochelodem vor 2 Wochen selbst abgesetzt"
+      }
+    ],
+    "follow_up_actions": [
+      {
+        "text": "Umstellung auf Ramipril 5mg + HCT 12.5mg",
+        "evidence": "Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen"
+      }
+    ],
+    "uncertainty_flags": [
+      {
+        "code": "UNCONFIRMED",
+        "text": "Switch to Ramipril + HCT was only discussed and not documented as prescribed.",
+        "evidence": "Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen"
+      }
+    ]
+  },
+  "final": {
+    "symptoms": [],
+    "medications": [
+      {
+        "name": "Ramipril",
+        "dose": "5mg",
+        "status": "active",
+        "evidence": "Ramipril 5mg 1-0-0 regelmaessig eingenommen"
+      },
+      {
+        "name": "Amlodipin",
+        "dose": "5mg",
+        "status": "stopped",
+        "evidence": "Amlodipin 5mg wegen Knochelodem vor 2 Wochen selbst abgesetzt"
+      },
+      {
+        "name": "HCT",
+        "dose": "12.5mg",
+        "status": "uncertain",
+        "evidence": "Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen"
+      }
+    ],
+    "allergies_or_warnings": [
+      {
+        "text": "Knochelodem bei Amlodipin",
+        "evidence": "Amlodipin 5mg wegen Knochelodem vor 2 Wochen selbst abgesetzt"
+      }
+    ],
+    "follow_up_actions": [
+      {
+        "text": "Umstellung auf Ramipril 5mg + HCT 12.5mg",
+        "evidence": "Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen"
+      }
+    ],
+    "uncertainty_flags": [
+      {
+        "code": "UNCONFIRMED",
+        "text": "Switch to Ramipril + HCT was only discussed and not documented as prescribed.",
+        "evidence": "Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen"
+      }
+    ]
+  },
+  "guardrail_actions": [],
+  "latency_s": 59.2,
+  "usage": {
+    "input_tokens": 652,
+    "cached_tokens": 0,
+    "output_tokens": 3363,
+    "reasoning_tokens": 2986
+  },
+  "cost_usd": 0.0008462400000000001
+}

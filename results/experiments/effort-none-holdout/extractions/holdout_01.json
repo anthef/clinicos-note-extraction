@@ -1,0 +1,25 @@
+{
+  "symptoms": [
+    "Halsschmerzen",
+    "Schluckbeschwerden"
+  ],
+  "medications": [
+    {
+      "name": "Amoxicillin",
+      "dose": "1000mg",
+      "status": "prescribed"
+    },
+    {
+      "name": "Paracetamol",
+      "dose": "500mg",
+      "status": "active"
+    }
+  ],
+  "allergies_or_warnings": [],
+  "follow_up_actions": [
+    "Kontrolle in 1 Woche falls keine Besserung"
+  ],
+  "uncertainty_flags": [
+    "RELATIVE_DATE: Follow-up appointment is given only relatively: 'Kontrolle in 1 Woche'. (source: \"Kontrolle in 1 Woche falls keine Besserung\")"
+  ]
+}

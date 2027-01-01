@@ -1,0 +1,28 @@
+{
+  "symptoms": [],
+  "medications": [
+    {
+      "name": "Metoprolol",
+      "dose": "47,5mg",
+      "status": "stopped"
+    },
+    {
+      "name": "Bisoprolol",
+      "dose": null,
+      "status": "prescribed"
+    },
+    {
+      "name": "Statin",
+      "dose": null,
+      "status": "uncertain"
+    }
+  ],
+  "allergies_or_warnings": [],
+  "follow_up_actions": [
+    "Patient moechte Statin-Therapie noch ueberlegen."
+  ],
+  "uncertainty_flags": [
+    "AMBIGUOUS: Bisoprolol dose marked with question mark and described as uncertain by the patient; needs verification. (source: \"Bisoprolol 2,5mg? neu angesetzt, Dosis laut Pat. unsicher.\")",
+    "UNCONFIRMED: Statin therapy only discussed; patient wants to consider it. (source: \"Statin-Therapie besprochen, Pat. moechte noch ueberlegen.\")"
+  ]
+}

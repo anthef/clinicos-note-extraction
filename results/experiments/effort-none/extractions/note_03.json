@@ -1,0 +1,12 @@
+{
+  "symptoms": [],
+  "medications": [],
+  "allergies_or_warnings": [],
+  "follow_up_actions": [
+    "Termin zur Nachsorge am kommenden Dienstag"
+  ],
+  "uncertainty_flags": [
+    "MISSING_INFO: Hospital discharge letter from last week's inpatient stay is not yet available. (source: \"Brief liegt noch nicht vor\")",
+    "RELATIVE_DATE: Follow-up appointment is given only as 'kommenden Dienstag', not as a calendar date. (source: \"Termin zur Nachsorge am kommenden Dienstag\")"
+  ]
+}

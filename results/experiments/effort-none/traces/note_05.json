@@ -1,0 +1,108 @@
+{
+  "note_id": "note_05",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "prompt_version": "v2",
+  "attempts": [
+    {
+      "completion": {
+        "content": "{\n  \"symptoms\": [],\n  \"medications\": [\n    {\n      \"name\": \"Metf...\",\n      \"dose\": null,\n      \"status\": \"uncertain\",\n      \"evidence\": \"Metf... 1000? Pause vor KM-CT am 14.05.\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [],\n  \"uncertainty_flags\": [\n    {\n      \"code\": \"AMBIGUOUS\",\n      \"text\": \"Medication name is truncated and illegible ('Metf...').\",\n      \"evidence\": \"Metf...\"\n    },\n    {\n      \"code\": \"UNCONFIRMED\",\n      \"text\": \"Dose is unclear and marked with a question mark; needs verification with the practice.\",\n      \"evidence\": \"1000?\"\n    },\n    {\n      \"code\": \"UNCONFIRMED\",\n      \"text\": \"Exact date of the KM-CT and the medication pause must be verified with the practice.\",\n      \"evidence\": \"Dosierung und genauer Termin muessen mit der Praxis verifiziert werden.\"\n    }\n  ]\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "input_tokens": 599,
+          "cached_tokens": 0,
+          "output_tokens": 240,
+          "reasoning_tokens": 0
+        }
+      },
+      "error": null
+    }
+  ],
+  "llm_output": {
+    "symptoms": [],
+    "medications": [
+      {
+        "name": "Metf...",
+        "dose": null,
+        "status": "uncertain",
+        "evidence": "Metf... 1000? Pause vor KM-CT am 14.05."
+      }
+    ],
+    "allergies_or_warnings": [],
+    "follow_up_actions": [],
+    "uncertainty_flags": [
+      {
+        "code": "AMBIGUOUS",
+        "text": "Medication name is truncated and illegible ('Metf...').",
+        "evidence": "Metf..."
+      },
+      {
+        "code": "UNCONFIRMED",
+        "text": "Dose is unclear and marked with a question mark; needs verification with the practice.",
+        "evidence": "1000?"
+      },
+      {
+        "code": "UNCONFIRMED",
+        "text": "Exact date of the KM-CT and the medication pause must be verified with the practice.",
+        "evidence": "Dosierung und genauer Termin muessen mit der Praxis verifiziert werden."
+      }
+    ]
+  },
+  "final": {
+    "symptoms": [],
+    "medications": [
+      {
+        "name": "Metf...",
+        "dose": null,
+        "status": "uncertain",
+        "evidence": "Metf... 1000? Pause vor KM-CT am 14.05."
+      }
+    ],
+    "allergies_or_warnings": [],
+    "follow_up_actions": [],
+    "uncertainty_flags": [
+      {
+        "code": "AMBIGUOUS",
+        "text": "Medication name is truncated and illegible ('Metf...').",
+        "evidence": "Metf..."
+      },
+      {
+        "code": "UNCONFIRMED",
+        "text": "Dose is unclear and marked with a question mark; needs verification with the practice.",
+        "evidence": "1000?"
+      },
+      {
+        "code": "UNCONFIRMED",
+        "text": "Exact date of the KM-CT and the medication pause must be verified with the practice.",
+        "evidence": "Dosierung und genauer Termin muessen mit der Praxis verifiziert werden."
+      },
+      {
+        "code": "GUARDRAIL",
+        "text": "Uncertainty marker 'Unleserlich' was not flagged; needs doctor verification",
+        "evidence": "Unleserlich"
+      },
+      {
+        "code": "GUARDRAIL",
+        "text": "Uncertainty marker 'unvollstaendig' was not flagged; needs doctor verification",
+        "evidence": "unvollstaendig"
+      },
+      {
+        "code": "GUARDRAIL",
+        "text": "Date '14.05.' has no year; it cannot be resolved without guessing",
+        "evidence": "14.05."
+      }
+    ]
+  },
+  "guardrail_actions": [
+    "Uncertainty marker 'Unleserlich' was not flagged; needs doctor verification",
+    "Uncertainty marker 'unvollstaendig' was not flagged; needs doctor verification",
+    "Date '14.05.' has no year; it cannot be resolved without guessing"
+  ],
+  "latency_s": 7.07,
+  "usage": {
+    "input_tokens": 599,
+    "cached_tokens": 0,
+    "output_tokens": 240,
+    "reasoning_tokens": 0
+  },
+  "cost_usd": 0.00009353999999999999
+}

@@ -1,0 +1,29 @@
+{
+  "symptoms": [],
+  "medications": [
+    {
+      "name": "Ramipril",
+      "dose": "5mg",
+      "status": "active"
+    },
+    {
+      "name": "Amlodipin",
+      "dose": "5mg",
+      "status": "stopped"
+    },
+    {
+      "name": "HCT",
+      "dose": "12.5mg",
+      "status": "uncertain"
+    }
+  ],
+  "allergies_or_warnings": [
+    "Knochelodem bei Amlodipin"
+  ],
+  "follow_up_actions": [
+    "Umstellung auf Ramipril 5mg + HCT 12.5mg"
+  ],
+  "uncertainty_flags": [
+    "UNCONFIRMED: Switch to Ramipril + HCT was only discussed and not documented as prescribed. (source: \"Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen\")"
+  ]
+}

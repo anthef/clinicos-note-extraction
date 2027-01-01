@@ -1,0 +1,75 @@
+{
+  "note_id": "note_03",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "prompt_version": "v2",
+  "attempts": [
+    {
+      "completion": {
+        "content": "{\n  \"symptoms\": [],\n  \"medications\": [],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    {\n      \"text\": \"Termin zur Nachsorge am kommenden Dienstag\",\n      \"evidence\": \"Termin zur Nachsorge am kommenden Dienstag.\"\n    }\n  ],\n  \"uncertainty_flags\": [\n    {\n      \"code\": \"MISSING_INFO\",\n      \"text\": \"Hospital discharge letter from last week's inpatient stay is not yet available.\",\n      \"evidence\": \"Brief liegt noch nicht vor\"\n    },\n    {\n      \"code\": \"RELATIVE_DATE\",\n      \"text\": \"Follow-up appointment is given only as 'kommenden Dienstag', not as a calendar date.\",\n      \"evidence\": \"Termin zur Nachsorge am kommenden Dienstag\"\n    }\n  ]\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "input_tokens": 603,
+          "cached_tokens": 0,
+          "output_tokens": 181,
+          "reasoning_tokens": 0
+        }
+      },
+      "error": null
+    }
+  ],
+  "llm_output": {
+    "symptoms": [],
+    "medications": [],
+    "allergies_or_warnings": [],
+    "follow_up_actions": [
+      {
+        "text": "Termin zur Nachsorge am kommenden Dienstag",
+        "evidence": "Termin zur Nachsorge am kommenden Dienstag."
+      }
+    ],
+    "uncertainty_flags": [
+      {
+        "code": "MISSING_INFO",
+        "text": "Hospital discharge letter from last week's inpatient stay is not yet available.",
+        "evidence": "Brief liegt noch nicht vor"
+      },
+      {
+        "code": "RELATIVE_DATE",
+        "text": "Follow-up appointment is given only as 'kommenden Dienstag', not as a calendar date.",
+        "evidence": "Termin zur Nachsorge am kommenden Dienstag"
+      }
+    ]
+  },
+  "final": {
+    "symptoms": [],
+    "medications": [],
+    "allergies_or_warnings": [],
+    "follow_up_actions": [
+      {
+        "text": "Termin zur Nachsorge am kommenden Dienstag",
+        "evidence": "Termin zur Nachsorge am kommenden Dienstag."
+      }
+    ],
+    "uncertainty_flags": [
+      {
+        "code": "MISSING_INFO",
+        "text": "Hospital discharge letter from last week's inpatient stay is not yet available.",
+        "evidence": "Brief liegt noch nicht vor"
+      },
+      {
+        "code": "RELATIVE_DATE",
+        "text": "Follow-up appointment is given only as 'kommenden Dienstag', not as a calendar date.",
+        "evidence": "Termin zur Nachsorge am kommenden Dienstag"
+      }
+    ]
+  },
+  "guardrail_actions": [],
+  "latency_s": 6.25,
+  "usage": {
+    "input_tokens": 603,
+    "cached_tokens": 0,
+    "output_tokens": 181,
+    "reasoning_tokens": 0
+  },
+  "cost_usd": 0.00007962
+}

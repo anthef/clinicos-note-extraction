@@ -1,0 +1,73 @@
+{
+  "note_id": "holdout_03",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "prompt_version": "v2",
+  "attempts": [
+    {
+      "completion": {
+        "content": "{\n  \"symptoms\": [\n    {\n      \"text\": \"Kopfschmerzen\",\n      \"evidence\": \"Kopfschmerzen seit 2 Tagen\"\n    }\n  ],\n  \"medications\": [],\n  \"allergies_or_warnings\": [\n    {\n      \"text\": \"Bekannte Allergie gegen Sulfonamide\",\n      \"evidence\": \"Bekannte Allergie gegen Sulfonamide.\"\n    }\n  ],\n  \"follow_up_actions\": [\n    {\n      \"text\": \"Ibuprofen meiden wegen Magenulkus in der Vorgeschichte\",\n      \"evidence\": \"Empfehlung: Ibuprofen meiden wegen Magenulkus in der Vorgeschichte.\"\n    }\n  ],\n  \"uncertainty_flags\": []\n}",
+        "finish_reason": "stop",
+        "usage": {
+          "input_tokens": 651,
+          "cached_tokens": 0,
+          "output_tokens": 1267,
+          "reasoning_tokens": 1104
+        }
+      },
+      "error": null
+    }
+  ],
+  "llm_output": {
+    "symptoms": [
+      {
+        "text": "Kopfschmerzen",
+        "evidence": "Kopfschmerzen seit 2 Tagen"
+      }
+    ],
+    "medications": [],
+    "allergies_or_warnings": [
+      {
+        "text": "Bekannte Allergie gegen Sulfonamide",
+        "evidence": "Bekannte Allergie gegen Sulfonamide."
+      }
+    ],
+    "follow_up_actions": [
+      {
+        "text": "Ibuprofen meiden wegen Magenulkus in der Vorgeschichte",
+        "evidence": "Empfehlung: Ibuprofen meiden wegen Magenulkus in der Vorgeschichte."
+      }
+    ],
+    "uncertainty_flags": []
+  },
+  "final": {
+    "symptoms": [
+      {
+        "text": "Kopfschmerzen",
+        "evidence": "Kopfschmerzen seit 2 Tagen"
+      }
+    ],
+    "medications": [],
+    "allergies_or_warnings": [
+      {
+        "text": "Bekannte Allergie gegen Sulfonamide",
+        "evidence": "Bekannte Allergie gegen Sulfonamide."
+      }
+    ],
+    "follow_up_actions": [
+      {
+        "text": "Ibuprofen meiden wegen Magenulkus in der Vorgeschichte",
+        "evidence": "Empfehlung: Ibuprofen meiden wegen Magenulkus in der Vorgeschichte."
+      }
+    ],
+    "uncertainty_flags": []
+  },
+  "guardrail_actions": [],
+  "latency_s": 24.16,
+  "usage": {
+    "input_tokens": 651,
+    "cached_tokens": 0,
+    "output_tokens": 1267,
+    "reasoning_tokens": 1104
+  },
+  "cost_usd": 0.00034313999999999997
+}
