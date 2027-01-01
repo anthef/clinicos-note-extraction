@@ -1,0 +1,46 @@
+{
+  "note_01": {
+    "symptoms": ["reizhusten"],
+    "medications": [{"name": "ibuprofen", "dose": "400mg", "status": "active"}],
+    "allergies_or_warnings": [],
+    "follow_up_actions": ["trinken", "wiedervorstellung"],
+    "required_flags": [],
+    "optional": {}
+  },
+  "note_02": {
+    "symptoms": [],
+    "medications": [
+      {"name": "ramipril", "dose": "5mg", "status": "active"},
+      {"name": "amlodipin", "dose": "5mg", "status": "stopped"},
+      {"name": "hct", "dose": "12.5mg", "status": "uncertain"}
+    ],
+    "allergies_or_warnings": ["knochelodem"],
+    "follow_up_actions": ["umstellung"],
+    "required_flags": [],
+    "optional": {"symptoms": ["knochelodem"], "medications": ["ramipril"]}
+  },
+  "note_03": {
+    "symptoms": [],
+    "medications": [],
+    "allergies_or_warnings": [],
+    "follow_up_actions": ["nachsorge"],
+    "required_flags": ["brief", "dienstag"],
+    "optional": {"symptoms": ["sturz"], "allergies_or_warnings": ["sturz"], "follow_up_actions": ["brief"]}
+  },
+  "note_04": {
+    "symptoms": [],
+    "medications": [{"name": "fosfomycin", "dose": "3g", "status": "prescribed"}],
+    "allergies_or_warnings": ["penicillin"],
+    "follow_up_actions": ["persistenz"],
+    "required_flags": ["penicillin"],
+    "optional": {"symptoms": ["zystitis", "nitrit"], "allergies_or_warnings": ["exanthem"]}
+  },
+  "note_05": {
+    "symptoms": [],
+    "medications": [{"name": "metf", "dose": null, "status": "uncertain"}],
+    "allergies_or_warnings": [],
+    "follow_up_actions": ["km-ct"],
+    "required_flags": ["metf", "14.05"],
+    "optional": {"allergies_or_warnings": ["km-ct", "kontrastmittel"], "follow_up_actions": ["verifiziert", "praxis"]}
+  }
+}
