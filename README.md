@@ -147,11 +147,12 @@ results/         committed outputs of the live runs
 
 ## Decision Log
 
-1. **Built first:** the strict schema and hand-written gold labels, then the eval harness, and only then the extractor. I wanted to measure "no fabricated values" before writing any prompt.
-2. **Biggest tradeoff:** a hybrid design where deterministic guardrails override the LLM (evidence, dose and date grounding, negation, status cues). It favors safety over recall and can add redundant flags, but every value traces back to the note.
-3. **Where AI tools helped:** research on NoscAi's stack and DeepSeek's structured-output API, scaffolding, regex cue lists, and writing tests. I used Claude Code to plan the approach and write most of the code, and I reviewed it.
-4. **Where AI fell short:** the first plan was "just prompt the LLM". It needed pushing toward a measurable, verifiable pipeline. The model itself read "Bisher ... b. Bed." as uncertain and, on the holdout, filed warnings as symptoms or follow-ups.
-5. **With another day:** a larger generated eval set, a broader warnings definition, self-consistency sampling for confidence, and FHIR `MedicationStatement` mapping.
+1. **Built first:** the output schema, hand-written gold labels and the eval checks. I wanted a way to measure "no invented doses, dates or statuses" before I wrote the first prompt.
+2. **Biggest tradeoff:** the LLM doesn't get the last word. Deterministic guardrails can null a dose, downgrade a status or add a flag, but never add content. That costs some recall and the odd duplicate flag, but every value traces back to a quote in the note.
+3. **Where AI helped:** I used Claude Code for research, planning and most of the code. I set the direction (hybrid design, provider, code standards) and reviewed the output. It was strongest on scaffolding, regex cue lists and tests.
+4. **Where AI fell short:** its first proposal was plain LLM extraction, and I had to push it toward something verifiable. DeepSeek read "Bisher ... b. Bed." as uncertain, didn't flag that "14.05." has no year, and on my holdout notes put warnings under symptoms or follow-ups.
+5. **Keeping the eval honest:** one prompt revision on the 5 exercise notes, then I froze the prompt and wrote 4 holdout notes. Warnings recall there is 0.33, and I left it rather than tune on the holdout.
+6. **With another day:** a bigger generated eval set, a sharper warnings definition tested on fresh notes, self-consistency sampling as a confidence signal, and FHIR `MedicationStatement` mapping.
 
 ## Time log
 
