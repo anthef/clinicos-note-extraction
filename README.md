@@ -160,6 +160,6 @@ Built with Claude Code on 2027-01-01 (WIB):
 - 21:06 start
 - 21:17 first live run (prompt v1)
 - 21:21 prompt v2, holdout set and effort experiment committed
-- ~21:30 README, security check and push
+- 21:24 README, security check and push
 
-Total: about 25 minutes of wall-clock time, inside the 60–90 minute timebox.
+Total: about 18 minutes of wall-clock time, inside the 60–90 minute timebox.
