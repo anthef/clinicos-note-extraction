@@ -101,6 +101,10 @@ def flag_relative_dates(extraction: EvidencedExtraction, note: str) -> list[str]
     return _flag_uncovered(extraction, cues.relative_dates(note), "Relative date '{marker}' cannot be resolved to a calendar date")
 
 
+def flag_yearless_dates(extraction: EvidencedExtraction, note: str) -> list[str]:
+    return _flag_uncovered(extraction, cues.yearless_dates(note), "Date '{marker}' has no year; it cannot be resolved without guessing")
+
+
 DEFAULT_GUARDRAILS: tuple[Guardrail, ...] = (
     ground_evidence,
     ground_medication_names,
@@ -110,6 +114,7 @@ DEFAULT_GUARDRAILS: tuple[Guardrail, ...] = (
     require_status_cue,
     flag_unaddressed_hedges,
     flag_relative_dates,
+    flag_yearless_dates,
 )
 
 

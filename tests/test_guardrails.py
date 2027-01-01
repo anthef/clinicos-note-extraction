@@ -71,3 +71,8 @@ def test_input_is_not_mutated():
     original = extraction(medications=[medication("Ramipril", "10mg", "active", "Ramipril 5mg eingenommen")])
     apply_guardrails(original, NOTE)
     assert original.medications[0].dose == "10mg"
+
+
+def test_date_without_year_is_flagged():
+    result, _ = apply_guardrails(extraction(), "Pause vor KM-CT am 14.05. bitte pruefen.")
+    assert any(flag.evidence == "14.05." for flag in result.uncertainty_flags)

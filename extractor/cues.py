@@ -11,6 +11,7 @@ _HEDGE = re.compile(
 _QUESTIONED_NUMBER = re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:mg|g|µg|mcg|ml|ie)?\s*\?", re.IGNORECASE)
 _NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
 _DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}\.\d{1,2}\.(?:\d{2,4}\b)?")
+_YEARLESS_DATE = re.compile(r"\b\d{1,2}\.\d{1,2}\.(?!\d)")
 _RELATIVE_DATE = re.compile(
     r"\b(?:kommend|nächst|naechst|übernächst|uebernaechst)\w*\s+"
     r"(?:woche|monat|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b"
@@ -42,6 +43,10 @@ def numbers(text: str) -> set[str]:
 
 def dates(text: str) -> list[str]:
     return _DATE.findall(text)
+
+
+def yearless_dates(text: str) -> list[str]:
+    return _YEARLESS_DATE.findall(text)
 
 
 def relative_dates(text: str) -> list[str]:
