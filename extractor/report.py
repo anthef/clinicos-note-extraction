@@ -8,7 +8,7 @@ def markdown_table(headers: Sequence[object], rows: Iterable[Sequence[object]]) 
     widths = [max(len(row[index]) for row in cells) for index in range(len(headers))]
 
     def line(row: list[str]) -> str:
-        return "| " + " | ".join(value.ljust(width) for value, width in zip(row, widths)) + " |"
+        return "| " + " | ".join(value.ljust(width) for value, width in zip(row, widths, strict=True)) + " |"
 
     separator = "|" + "|".join("-" * (width + 2) for width in widths) + "|"
     return "\n".join([line(cells[0]), separator, *(line(row) for row in cells[1:])])

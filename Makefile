@@ -10,14 +10,14 @@ setup:
 
 run:
 	$(VENV) run.py
-	$(VENV) eval.py results/live
+	$(VENV) evaluate.py results/live
 
 run-mock:
 	$(VENV) run.py --replay
-	$(VENV) eval.py results/replay
+	$(VENV) evaluate.py results/replay
 
 eval:
-	$(VENV) eval.py results/live
+	$(VENV) evaluate.py results/live
 
 test:
 	$(VENV) -m pytest -q
@@ -26,4 +26,4 @@ holdout:
 
 	$(VENV) run.py --notes data/holdout_notes.json --output results/holdout
 
-	$(VENV) eval.py results/holdout --notes data/holdout_notes.json --gold eval/expected_holdout.json
+	$(VENV) evaluate.py results/holdout --notes data/holdout_notes.json --gold eval/expected_holdout.json

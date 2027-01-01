@@ -230,7 +230,7 @@ def main() -> int:
     gold = {key: GoldNote.model_validate(value) for key, value in json.loads(args.gold.read_text(encoding="utf-8")).items()}
     results = [NoteResult.model_validate_json((args.results / "traces" / f"{note.id}.json").read_text(encoding="utf-8")) for note in notes]
     cases = {
-        variant: [Case(note, gold[note.id], select(result)) for note, result in zip(notes, results)]
+        variant: [Case(note, gold[note.id], select(result)) for note, result in zip(notes, results, strict=True)]
         for variant, select in VARIANTS.items()
     }
     outcomes = {variant: {name: check(variant_cases) for name, check in CHECKS.items()} for variant, variant_cases in cases.items()}
@@ -249,12 +249,7 @@ def main() -> int:
         ("field", *(f"{variant} {metric}" for variant in VARIANTS for metric in ("precision", "recall"))),
         [(field, *(value for variant in VARIANTS for value in scores[variant][field])) for field in scores["hybrid"]],
     )
-    details = [
-        f"- [{variant}] {name}: {failure}"
-        for variant in VARIANTS
-        for name in CHECKS
-        for failure in outcomes[variant][name]
-    ]
+    details = [f"- [{variant}] {name}: {failure}" for variant in VARIANTS for name in CHECKS for failure in outcomes[variant][name]]
     repairs = sum(len(result.attempts) - 1 for result in results)
     report = "\n\n".join(
         [

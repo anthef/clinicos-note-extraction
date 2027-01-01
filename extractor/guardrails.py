@@ -31,7 +31,8 @@ def ground_medication_names(extraction: EvidencedExtraction, note: str) -> list[
     actions = []
     for medication in extraction.medications:
         if not contains(note, medication.name):
-            actions.append(_intervene(extraction, f"Medication name '{medication.name}' is not written in the note; status set to uncertain", medication.evidence))
+            message = f"Medication name '{medication.name}' is not written in the note; status set to uncertain"
+            actions.append(_intervene(extraction, message, medication.evidence))
             medication.status = "uncertain"
     return actions
 
@@ -76,11 +77,12 @@ def drop_negated_symptoms(extraction: EvidencedExtraction, note: str) -> list[st
     return actions
 
 
-def require_status_cue(extraction: EvidencedExtraction, note: str) -> list[str]:
+def require_status_cue(extraction: EvidencedExtraction, _note: str) -> list[str]:
     actions = []
     for medication in extraction.medications:
         if not cues.supports_status(medication.evidence, medication.status):
-            actions.append(_intervene(extraction, f"Status '{medication.status}' for {medication.name} has no supporting wording; set to uncertain", medication.evidence))
+            message = f"Status '{medication.status}' for {medication.name} has no supporting wording; set to uncertain"
+            actions.append(_intervene(extraction, message, medication.evidence))
             medication.status = "uncertain"
     return actions
 

@@ -31,6 +31,10 @@ Repair attempts used: 0
 | medications           | 1.00               | 1.00            | 1.00             | 1.00          |
 | dose_exact_match      | 1.00               |                 | 1.00             |               |
 
+## Field misses (error analysis)
+
+none
+
 ## Latency and estimated cost per note
 
 | note    | attempts | latency_s | input_tok | output_tok | reasoning_tok | est_cost_usd | guardrail_actions | flags |
