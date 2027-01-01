@@ -52,7 +52,7 @@ Guardrails are deliberately conservative: they never add clinical content, they 
 ### Other decisions
 
 - **Schema**: the public output is exactly the required structure (`extra="forbid"`, `Literal` status, `dose: str | None`). The LLM fills an internal schema with an `evidence` quote per item and coded flags; the evidence is dropped from the public output but kept inside each flag as `(source: "...")`, so a doctor can see where it came from.
-- **Language**: values stay in German close to the source wording, so they can be checked against the note. Flag text is in English for reviewers.
+- **Language**: values stay in German close to the source wording, so they can be checked against the note. The prompt asks for flag text in English for reviewers, but the model followed that for only 9 of 13 flags (note_04 and note_05 came back in German). A language check on flags would catch it.
 - **Status semantics**: "besprochen" (discussed) is `uncertain`, not `prescribed`. A paused drug is `uncertain` because the schema has no `paused` status. A truncated name stays truncated.
 - **Record/replay**: every live run records the raw responses (`results/live/recorded_responses.json`). `make run-mock` replays them through the same prompt, validation, guardrails and eval, so reviewers can run everything without a key. Replay is keyed on the prompt, so changing the prompt invalidates recordings and fails loudly instead of replaying stale data.
 - **Failure handling**: auth and config errors stop the run with a clear message. Transient API errors and invalid output are retried up to 3 attempts in total. After that the note gets an explicit `EXTRACTION_FAILED` flag; it is never dropped silently.
