@@ -1,7 +1,7 @@
 PYTHON ?= python3
 VENV := .venv/bin/python
 
-.PHONY: setup run run-mock eval test
+.PHONY: setup run run-mock eval test holdout
 
 setup:
 	$(PYTHON) -m venv .venv
@@ -21,3 +21,9 @@ eval:
 
 test:
 	$(VENV) -m pytest -q
+
+holdout:
+
+	$(VENV) run.py --notes data/holdout_notes.json --output results/holdout
+
+	$(VENV) eval.py results/holdout --notes data/holdout_notes.json --gold eval/expected_holdout.json

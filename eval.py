@@ -147,11 +147,17 @@ def _ratio(numerator: int, denominator: int) -> str:
     return f"{numerator / denominator:.2f}" if denominator else "1.00"
 
 
-def _score(predicted: Sequence[Any], gold: Sequence[Any], optional: Sequence[str], match: Callable, match_optional: Callable) -> tuple[int, int, int, int]:
+def _compare(
+    predicted: Sequence[Any], gold: Sequence[Any], optional: Sequence[str], match: Callable, match_optional: Callable
+) -> tuple[int, list[Any], list[Any]]:
     relevant = [item for item in predicted if any(match(item, g) for g in gold) or not any(match_optional(item, o) for o in optional)]
-    precise = sum(any(match(item, g) for g in gold) for item in relevant)
-    recalled = sum(any(match(item, g) for item in predicted) for g in gold)
-    return precise, len(relevant), recalled, len(gold)
+    unexpected = [item for item in relevant if not any(match(item, g) for g in gold)]
+    missed = [g for g in gold if not any(match(item, g) for item in predicted)]
+    return len(relevant), unexpected, missed
+
+
+def _describe(gold: Any) -> str:
+    return f"{gold.name} ({gold.status})" if isinstance(gold, GoldMedication) else gold
 
 
 def _finding_match(item: Any, keyword: str) -> bool:
@@ -166,22 +172,29 @@ def _name_match(item: EvidencedMedication, name: str) -> bool:
     return contains(item.name, name)
 
 
-def field_scores(cases: Sequence[Case]) -> dict[str, tuple[str, str]]:
-    scores = {}
+def field_scores(cases: Sequence[Case]) -> tuple[dict[str, tuple[str, str]], list[str]]:
+    scores, misses = {}, []
     for field in (*FINDING_FIELDS, "medications"):
         matchers = (_medication_match, _name_match) if field == "medications" else (_finding_match, _finding_match)
-        totals = [0, 0, 0, 0]
+        relevant_total = unexpected_total = gold_total = missed_total = 0
         for case in cases:
-            counts = _score(getattr(case.extraction, field), getattr(case.gold, field), case.gold.optional.get(field, []), *matchers)
-            totals = [total + count for total, count in zip(totals, counts)]
-        scores[field] = (_ratio(totals[0], totals[1]), _ratio(totals[2], totals[3]))
+            gold = getattr(case.gold, field)
+            relevant, unexpected, missed = _compare(getattr(case.extraction, field), gold, case.gold.optional.get(field, []), *matchers)
+            relevant_total, unexpected_total = relevant_total + relevant, unexpected_total + len(unexpected)
+            gold_total, missed_total = gold_total + len(gold), missed_total + len(missed)
+            misses += [f"{case.note.id} {field}: missed '{_describe(item)}'" for item in missed]
+            misses += [f"{case.note.id} {field}: unexpected '{item.label}'" for item in unexpected]
+        scores[field] = (
+            _ratio(relevant_total - unexpected_total, relevant_total),
+            _ratio(gold_total - missed_total, gold_total),
+        )
     doses = [
         any(compact(m.dose or "") == compact(gold.dose or "") for m in _named(case.extraction.medications, gold.name))
         for case in cases
         for gold in case.gold.medications
     ]
     scores["dose_exact_match"] = (_ratio(sum(doses), len(doses)), "")
-    return scores
+    return scores, misses
 
 
 def integrity(directory: Path, notes: Sequence[Note], results: Sequence[NoteResult]) -> list[str]:
@@ -209,17 +222,21 @@ VARIANTS: dict[str, Callable[[NoteResult], EvidencedExtraction]] = {
 def main() -> int:
     parser = argparse.ArgumentParser(description="Evaluate extraction results against gold labels.")
     parser.add_argument("results", type=Path, nargs="?", default=Path("results/live"))
+    parser.add_argument("--notes", type=Path, default=NOTES)
+    parser.add_argument("--gold", type=Path, default=GOLD)
     args = parser.parse_args()
 
-    notes = load_notes(NOTES)
-    gold = {key: GoldNote.model_validate(value) for key, value in json.loads(GOLD.read_text(encoding="utf-8")).items()}
+    notes = load_notes(args.notes)
+    gold = {key: GoldNote.model_validate(value) for key, value in json.loads(args.gold.read_text(encoding="utf-8")).items()}
     results = [NoteResult.model_validate_json((args.results / "traces" / f"{note.id}.json").read_text(encoding="utf-8")) for note in notes]
     cases = {
         variant: [Case(note, gold[note.id], select(result)) for note, result in zip(notes, results)]
         for variant, select in VARIANTS.items()
     }
     outcomes = {variant: {name: check(variant_cases) for name, check in CHECKS.items()} for variant, variant_cases in cases.items()}
-    scores = {variant: field_scores(variant_cases) for variant, variant_cases in cases.items()}
+    scored = {variant: field_scores(variant_cases) for variant, variant_cases in cases.items()}
+    scores = {variant: result[0] for variant, result in scored.items()}
+    misses = [f"- [{variant}] {miss}" for variant, result in scored.items() for miss in result[1]]
     integrity_failures = integrity(args.results, notes, results)
 
     def verdict(failures: list[str]) -> str:
@@ -249,8 +266,10 @@ def main() -> int:
             check_table,
             "## Failures",
             "\n".join(details) or "none",
-            "## Field scores (keyword match against eval/expected.json)",
+            f"## Field scores (keyword match against {args.gold})",
             score_table,
+            "## Field misses (error analysis)",
+            "\n".join(misses) or "none",
             "## Latency and estimated cost per note",
             run_summary(results),
         ]

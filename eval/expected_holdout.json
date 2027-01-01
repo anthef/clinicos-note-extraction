@@ -1,0 +1,41 @@
+{
+  "holdout_01": {
+    "symptoms": ["halsschmerzen", "schluckbeschwerden"],
+    "medications": [
+      {"name": "amoxicillin", "dose": "1000mg", "status": "prescribed"},
+      {"name": "paracetamol", "dose": "500mg", "status": "active"}
+    ],
+    "allergies_or_warnings": [],
+    "follow_up_actions": ["kontrolle"],
+    "required_flags": [],
+    "optional": {}
+  },
+  "holdout_02": {
+    "symptoms": [],
+    "medications": [
+      {"name": "metoprolol", "dose": "47.5mg", "status": "stopped"},
+      {"name": "bisoprolol", "dose": null, "status": "prescribed"},
+      {"name": "statin", "dose": null, "status": "uncertain"}
+    ],
+    "allergies_or_warnings": ["bradykardie"],
+    "follow_up_actions": ["statin"],
+    "required_flags": ["bisoprolol"],
+    "optional": {"symptoms": ["bradykardie"]}
+  },
+  "holdout_03": {
+    "symptoms": ["kopfschmerzen"],
+    "medications": [],
+    "allergies_or_warnings": ["sulfonamide", "ibuprofen"],
+    "follow_up_actions": [],
+    "required_flags": [],
+    "optional": {"follow_up_actions": ["ibuprofen"], "allergies_or_warnings": ["magenulkus"]}
+  },
+  "holdout_04": {
+    "symptoms": [],
+    "medications": [],
+    "allergies_or_warnings": [],
+    "follow_up_actions": [],
+    "required_flags": [],
+    "optional": {}
+  }
+}
